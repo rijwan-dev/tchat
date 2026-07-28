@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Include Telegram's Web App Script -->
+    <script src="https://telegram.org"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        input { width: 80%; padding: 12px; margin: 10px 0; font-size: 18px; border: 1px solid #ccc; border-radius: 8px; }
+        button { width: 85%; padding: 12px; background: #2481cc; color: white; border: none; font-size: 16px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h3>Enter Amount</h3>
+    <input type="number" id="amount" placeholder="e.g. 1200" min="1">
+    <br>
+    <button onclick="sendData()">Submit Amount</button>
+
+    <script>
+        // Initialize the Telegram Web App object
+        const tg = window.Telegram.WebApp;
+        tg.ready(); // Tells Telegram the page is fully loaded
+
+        function sendData() {
+            const amountValue = document.getElementById("amount").value;
+            if(!amountValue) return alert("Please enter an amount");
+
+            // 🚀 This magic function sends data back to your bot and CLOSES the sheet instantly!
+            tg.sendData(amountValue); 
+        }
+    </script>
+</body>
+</html>
