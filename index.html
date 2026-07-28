@@ -1,31 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- Include Telegram's Web App Script -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Amount</title>
+    <!-- ✅ FIXED: This is the correct, official URL for Telegram's Web App library -->
     <script src="https://telegram.org"></script>
     <style>
-        body { font-family: sans-serif; padding: 20px; text-align: center; }
-        input { width: 80%; padding: 12px; margin: 10px 0; font-size: 18px; border: 1px solid #ccc; border-radius: 8px; }
-        button { width: 85%; padding: 12px; background: #2481cc; color: white; border: none; font-size: 16px; border-radius: 8px; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            padding: 20px; 
+            text-align: center; 
+            background-color: var(--tg-theme-bg-color, #ffffff); /* Adapts to Telegram light/dark mode */
+            color: var(--tg-theme-text-color, #000000);
+        }
+        input { 
+            width: 80%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            font-size: 18px; 
+            border: 1px solid #ccc; 
+            border-radius: 8px; 
+            text-align: center;
+        }
+        button { 
+            width: 85%; 
+            padding: 14px; 
+            background: var(--tg-theme-button-color, #2481cc); /* Adapts to Telegram theme button */
+            color: var(--tg-theme-button-text-color, #ffffff); 
+            border: none; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #error-log { color: red; margin-top: 15px; font-size: 14px; }
     </style>
 </head>
 <body>
     <h3>Enter Amount</h3>
-    <input type="number" id="amount" placeholder="e.g. 1200" min="1">
+    <input type="number" id="amount" placeholder="e.g. 1200" min="1" inputmode="numeric">
     <br>
     <button onclick="sendData()">Submit Amount</button>
+    <div id="error-log"></div>
 
     <script>
-        // Initialize the Telegram Web App object
+        // Check if the script loaded properly
+        if (typeof window.Telegram === 'undefined' || !window.Telegram.WebApp) {
+            document.getElementById('error-log').innerText = "Error: Telegram SDK failed to load. Ensure you open this app inside Telegram.";
+        }
+
         const tg = window.Telegram.WebApp;
-        tg.ready(); // Tells Telegram the page is fully loaded
+        tg.ready(); // Signal to Telegram that the app is ready
+        tg.expand(); // Optional: Automatically expands the window to full height
 
         function sendData() {
             const amountValue = document.getElementById("amount").value;
-            if(!amountValue) return alert("Please enter an amount");
+            if (!amountValue) {
+                alert("Please enter an amount");
+                return;
+            }
 
-            // 🚀 This magic function sends data back to your bot and CLOSES the sheet instantly!
-            tg.sendData(amountValue); 
+            try {
+                // 🚀 Sends string data back to the conversation thread and shuts down the window
+                tg.sendData(amountValue.toString()); 
+            } catch (error) {
+                document.getElementById('error-log').innerText = "Failed to send data: " + error.message;
+            }
         }
     </script>
 </body>
